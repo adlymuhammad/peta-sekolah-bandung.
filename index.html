@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Sekolah dan Kampus Bandung</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 12px;
+        }
+
+        #map {
+            height: 80vh;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Peta Persebaran Sekolah dan Kampus Kota Bandung</h2>
+<div id="map"></div>
+
+<script>
+    var map = L.map('map').setView([-6.9147, 107.6098], 12);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    var lokasi = [
+        {
+            nama: "Institut Teknologi Bandung (ITB)",
+            lat: -6.8915,
+            lng: 107.6107,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Pendidikan Indonesia (UPI)",
+            lat: -6.8615,
+            lng: 107.5948,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Pasundan",
+            lat: -6.9175,
+            lng: 107.6025,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Islam Bandung (UNISBA)",
+            lat: -6.9142,
+            lng: 107.6035,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Komputer Indonesia (UNIKOM)",
+            lat: -6.8958,
+            lng: 107.6350,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Kristen Maranatha",
+            lat: -6.8720,
+            lng: 107.5760,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "UIN Sunan Gunung Djati Bandung",
+            lat: -6.9300,
+            lng: 107.7170,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Widyatama",
+            lat: -6.9005,
+            lng: 107.6550,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Universitas Katolik Parahyangan",
+            lat: -6.8700,
+            lng: 107.6050,
+            jenis: "Perguruan Tinggi"
+        },
+        {
+            nama: "Institut Seni Budaya Indonesia Bandung",
+            lat: -6.8930,
+            lng: 107.6200,
+            jenis: "Perguruan Tinggi"
+        }
+    ];
+
+    lokasi.forEach(function(tempat) {
+        L.marker([tempat.lat, tempat.lng])
+        .addTo(map)
+        .bindPopup(
+            "<b>" + tempat.nama + "</b><br>" +
+            "Jenis: " + tempat.jenis
+        );
+
+        L.marker([tempat.lat, tempat.lng])
+        .bindTooltip(tempat.nama);
+    });
+</script>
+
+</body>
+</html>
